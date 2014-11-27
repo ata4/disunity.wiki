@@ -4,32 +4,38 @@ This format also exists as [human-readable text format](http://docs.unity3d.com/
 
 General file layout:
 
-    struct SerializedFile
-    {
-       SerializedFileHeader header;
-       SerializedFileMetadata metadata;
-       char *objectData;
-    }
+```c
+struct SerializedFile
+{
+   SerializedFileHeader header;
+   SerializedFileMetadata metadata;
+   char *objectData;
+}
+```
     
 General file layout in old Unity versions (`version` < 9) where the object data is placed after the header:
 
-    struct SerializedFileOld
-    {
-       SerializedFileHeader header;
-       char *objectData;
-       SerializedFileMetadata metadata;
-    }
+```c
+struct SerializedFileOld
+{
+   SerializedFileHeader header;
+   char *objectData;
+   SerializedFileMetadata metadata;
+}
+```
     
 Layout of the metadata block:
 
-    struct SerializedFileMetadata
-    {
-      RTTIClassHierarchyDescriptor type;
-      int numObjects;
-      ObjectInfo[numObjects] objects;
-      int numExternals;
-      FileIdentifier[numExternals] externals;
-    }
+```c
+struct SerializedFileMetadata
+{
+  RTTIClassHierarchyDescriptor type;
+  int numObjects;
+  ObjectInfo[numObjects] objects;
+  int numExternals;
+  FileIdentifier[numExternals] externals;
+}
+```
 
 ## File header
 
@@ -37,25 +43,29 @@ The file header is found at the beginning of an asset file. Unlike many other fi
 
 The header is always using big endian byte order.
 
-    struct SerializedFileHeader
-    {
-       int metadataSize;
-       int fileSize;
-       int version;
-       int dataOffset;
-       unsigned char endianess;
-       unsigned char reserved[3];
-    }
+```c
+struct SerializedFileHeader
+{
+   int metadataSize;
+   int fileSize;
+   int version;
+   int dataOffset;
+   unsigned char endianess;
+   unsigned char reserved[3];
+}
+```
 
 Old Unity versions (`version` < 9) use a slightly smaller header:
 
-    struct SerializedFileHeaderOld
-    {
-       int metadataSize;
-       int fileSize;
-       int version;
-       int dataOffset;
-    }
+```c
+struct SerializedFileHeaderOld
+{
+   int metadataSize;
+   int fileSize;
+   int version;
+   int dataOffset;
+}
+```
 
 **metadataSize**: Size of the metadata parts of the file.
 
@@ -89,22 +99,26 @@ The type tree is optional and is normally not included in assets for standalone 
 
 The type tree starts with a class hierarchy descriptor:
 
-    struct RTTIClassHierarchyDescriptor
-    {
-        char *signature;
-        int attributes;
-        int numBaseClasses;
-        RTTIBaseClassDescriptor[numBaseClasses] baseClassDescriptors;
-        int unknown;
-    }
+```c
+struct RTTIClassHierarchyDescriptor
+{
+    char *signature;
+    int attributes;
+    int numBaseClasses;
+    RTTIBaseClassDescriptor[numBaseClasses] baseClassDescriptors;
+    int unknown;
+}
+```
     
 Old Unity versions (`version` < 8) use a simpler hierarchy descriptor:
 
-    struct RTTIClassHierarchyDescriptorOld
-    {
-        int numBaseClasses;
-        RTTIBaseClassDescriptor[numBaseClasses] baseClassDescriptors;
-    }
+```c
+struct RTTIClassHierarchyDescriptorOld
+{
+    int numBaseClasses;
+    RTTIBaseClassDescriptor[numBaseClasses] baseClassDescriptors;
+}
+```
 
 **signature**: Null-terminated 8 byte Unity version string, e.g. "4.5.4f1". Should be identical to `unityRevision` in UnityWebStreamHeader if the file was packed in an asset bundle.
 
@@ -124,13 +138,15 @@ Old Unity versions (`version` < 8) use a simpler hierarchy descriptor:
 ### Base class descriptor
     
 Each base class has a class descriptor, which is a simple mapping between a type tree and a class ID.
-    
-    struct RTTIBaseClassDescriptor
-    {
-      int classID;
-      TypeTree typeTree;
-    }
-    
+
+```c
+struct RTTIBaseClassDescriptor
+{
+  int classID;
+  TypeTree typeTree;
+}
+```
+ 
 **classID**: The ID of the class. Only one type tree per class ID is allowed. Can be used as a key for a map.
 
 **typeTree**: The type of the class.
@@ -139,18 +155,20 @@ Each base class has a class descriptor, which is a simple mapping between a type
     
 The type tree itself is a tree node with a variable number of children. Each node represents a field and its type. The topmost node is the base class type, whose type is always called "base".
 
-    struct TypeTree
-    {
-       char *type;
-       char *name;
-       int byteSize;
-       int index;
-       int isArray;
-       int version;
-       int metaFlag;
-       int numChildren;
-       TypeTree[numChildren] children;
-    }
+```c
+struct TypeTree
+{
+   char *type;
+   char *name;
+   int byteSize;
+   int index;
+   int isArray;
+   int version;
+   int metaFlag;
+   int numChildren;
+   TypeTree[numChildren] children;
+}
+```
 
 **type**: Name of the data type. This can be the name of any substructure or a static predefined type.
 
@@ -212,15 +230,17 @@ Observed flags:
 
 The object info contains information for a block of raw serialized object data.
 
-    struct ObjectInfo
-    {
-       int objectID;
-       int byteStart;
-       int byteSize;
-       int typeID;
-       short classID;
-       short isDestroyed;
-    }
+```c
+struct ObjectInfo
+{
+   int objectID;
+   int byteStart;
+   int byteSize;
+   int typeID;
+   short classID;
+   short isDestroyed;
+}
+```
     
 **objectID**: Unique ID that identifies the object. Can be used as a key for a map.
 
@@ -238,22 +258,26 @@ The object info contains information for a block of raw serialized object data.
 
 A serialized file may be linked with other serialized files to create shared dependencies.
 
-    struct FileIdentifier
-    {
-       char *assetPath;
-       GUID guid;
-       char *filePath;
-       int type;
-    }
+```c
+struct FileIdentifier
+{
+   char *assetPath;
+   GUID guid;
+   char *filePath;
+   int type;
+}
+```
     
 Old Unity versions (`version` < 6) don't have the `assetPath` field:
 
-    struct FileIdentifierOld
-    {
-       GUID guid;
-       char *filePath;
-       int type;
-    }
+```c
+struct FileIdentifierOld
+{
+   GUID guid;
+   char *filePath;
+   int type;
+}
+```
     
 **assetPath**: Virtual asset path. Used for cached files, otherwise it's empty. The file with that path usually doesn't exist, so it's probably an alias.
 
