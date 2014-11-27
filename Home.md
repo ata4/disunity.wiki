@@ -2,4 +2,4 @@ This is the wiki of the DisUnity project. Here you find information about the pr
 
 ## File format docs
 
-[Serialized file](ata4/disunity/wiki/wiki/Serialized-file-format)
+[Serialized file](https://github.com/ata4/disunity/wiki/Serialized-file-format)
