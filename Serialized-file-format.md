@@ -31,9 +31,9 @@ struct SerializedFileMetadata
 {
   RTTIClassHierarchyDescriptor type;
   int numObjects;
-  ObjectInfo[numObjects] objects;
+  ObjectInfo objects[numObjects];
   int numExternals;
-  FileIdentifier[numExternals] externals;
+  FileIdentifier externals[numExternals];
 }
 ```
 
@@ -105,7 +105,7 @@ struct RTTIClassHierarchyDescriptor
     char *signature;
     int attributes;
     int numBaseClasses;
-    RTTIBaseClassDescriptor[numBaseClasses] baseClassDescriptors;
+    RTTIBaseClassDescriptor baseClassDescriptors[numBaseClasses];
     int unknown;
 }
 ```
@@ -116,7 +116,7 @@ Old Unity versions (`version` < 8) use a simpler hierarchy descriptor:
 struct RTTIClassHierarchyDescriptorOld
 {
     int numBaseClasses;
-    RTTIBaseClassDescriptor[numBaseClasses] baseClassDescriptors;
+    RTTIBaseClassDescriptor baseClassDescriptors[numBaseClasses];
 }
 ```
 
@@ -166,7 +166,7 @@ struct TypeTree
    int version;
    int metaFlag;
    int numChildren;
-   TypeTree[numChildren] children;
+   TypeTree children[numChildren];
 }
 ```
 
