@@ -75,13 +75,18 @@ struct SerializedFileHeaderOld
 
 Here's a table that shows the known version numbers:
 
-| File version  | Unity version |
-| ------------- | ------------- |
-| 5             | 1.2 - 2.0     |
-| 6             | 2.1 - 2.6     |
-| 8             | 3.1 - 3.4     |
-| 9             | 3.5 - 4.5     |
-| 14            | 5.0           |
+| File version  | Unity version  |
+| ------------- | -------------- |
+| 5             | 1.2 - 2.0      |
+| 6             | 2.1 - 2.6      |
+| 7             | ?              |
+| 8             | 3.1 - 3.4      |
+| 9             | 3.5 - 4.5      |
+| 10            | ?              |
+| 11            | ?              |
+| 12            | 4.9 (internal) |
+| 13            | ?              |
+| 14            | 5.0            |
 
 **dataOffset**: Offset to the serialized object data. It starts at the data for the first object.
 
@@ -233,6 +238,21 @@ The object info contains information for a block of raw serialized object data.
 ```c
 struct ObjectInfo
 {
+   long objectID;
+   int byteStart;
+   int byteSize;
+   int typeID;
+   short classID;
+   short scriptTypeIndex;
+   bool stripped;
+}
+```
+
+Unity 4 and older (`version` < 14) uses a slightly different format:
+
+```c
+struct ObjectInfoOld
+{
    int objectID;
    int byteStart;
    int byteSize;
@@ -241,7 +261,7 @@ struct ObjectInfo
    short isDestroyed;
 }
 ```
-    
+
 **objectID**: Unique ID that identifies the object. Can be used as a key for a map.
 
 **byteStart**: Offset to the object data. Added to `SerializedFileHeader.dataOffset` to get the absolute offset within the serialized file.
@@ -252,7 +272,9 @@ struct ObjectInfo
 
 **classID**: Class ID of the object.
 
-**isDestroyed**: Unknown, probably set to 1 when destroyed object instances are stored.
+**scriptTypeIndex**: Unknown, probably used by MonoBehaviour objects.
+
+**stripped** / **isDestroyed**: Unknown, probably set to 1 when destroyed object instances are stored.
 
 # External links
 
