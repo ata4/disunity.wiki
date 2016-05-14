@@ -87,6 +87,7 @@ Here's a table that shows the known version numbers:
 | 12            | 4.9 (internal) |
 | 13            | ?              |
 | 14            | 5.0            |
+| 15            | 5.0 (p3 +)     |
 
 **dataOffset**: Offset to the serialized object data. It starts at the data for the first object.
 
