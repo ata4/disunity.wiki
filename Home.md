@@ -4,7 +4,7 @@ This is the wiki of the DisUnity project. Here you find information about the pr
 
 [Serialized file](https://github.com/ata4/disunity/wiki/Serialized-file-format)
 
-## Compile dependencies
+## Dependencies
 
 * [jcommander-1.35](https://github.com/cbeust/jcommander)
 * [apache-commons-io-2.4](http://commons.apache.org/proper/commons-io/)
